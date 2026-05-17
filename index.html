@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mouseless AI — Gesture Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050508;
+    --surface: #0d0d14;
+    --card: #12121c;
+    --border: #1e1e2e;
+    --accent: #00f5c4;
+    --accent2: #7c6bff;
+    --accent3: #ff5f6d;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --glow: 0 0 30px rgba(0,245,196,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,196,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,196,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    padding: 3rem 0 2rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .logo-block {}
+
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+  }
+
+  h1 span {
+    color: var(--accent);
+    position: relative;
+  }
+
+  h1 span::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .subtitle {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .status-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,245,196,0.08);
+    border: 1px solid rgba(0,245,196,0.2);
+    padding: 0.6rem 1.2rem;
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+    flex-shrink: 0;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  section {
+    padding: 3rem 0;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent2);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .gesture-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.2rem;
+  }
+
+  .gesture-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    transition: border-color 0.2s, transform 0.2s;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  .gesture-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: var(--glow);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .gesture-card:nth-child(1) { animation-delay: 0.05s; }
+  .gesture-card:nth-child(2) { animation-delay: 0.10s; }
+  .gesture-card:nth-child(3) { animation-delay: 0.15s; }
+  .gesture-card:nth-child(4) { animation-delay: 0.20s; }
+  .gesture-card:nth-child(5) { animation-delay: 0.25s; }
+  .gesture-card:nth-child(6) { animation-delay: 0.30s; }
+
+  .gesture-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    flex-shrink: 0;
+    background: rgba(0,245,196,0.06);
+    border: 1px solid rgba(0,245,196,0.12);
+  }
+
+  .gesture-icon.purple {
+    background: rgba(124,107,255,0.08);
+    border-color: rgba(124,107,255,0.2);
+  }
+
+  .gesture-icon.red {
+    background: rgba(255,95,109,0.08);
+    border-color: rgba(255,95,109,0.2);
+  }
+
+  .gesture-info {}
+
+  .gesture-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    letter-spacing: -0.01em;
+  }
+
+  .gesture-desc {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .gesture-tag {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .tag-move { background: rgba(0,245,196,0.1); color: var(--accent); }
+  .tag-click { background: rgba(124,107,255,0.1); color: var(--accent2); }
+  .tag-scroll { background: rgba(255,200,0,0.1); color: #ffc800; }
+  .tag-voice { background: rgba(255,95,109,0.1); color: var(--accent3); }
+
+  .voice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .voice-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem 1.4rem;
+    animation: fadeUp 0.5s ease both;
+    transition: border-color 0.2s;
+  }
+
+  .voice-card:hover {
+    border-color: var(--accent2);
+  }
+
+  .voice-card:nth-child(1) { animation-delay: 0.05s; }
+  .voice-card:nth-child(2) { animation-delay: 0.10s; }
+  .voice-card:nth-child(3) { animation-delay: 0.15s; }
+  .voice-card:nth-child(4) { animation-delay: 0.20s; }
+  .voice-card:nth-child(5) { animation-delay: 0.25s; }
+
+  .voice-trigger {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    background: rgba(0,245,196,0.07);
+    border: 1px solid rgba(0,245,196,0.15);
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    margin-bottom: 0.8rem;
+    display: inline-block;
+    letter-spacing: 0.03em;
+  }
+
+  .voice-result {
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .voice-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 24px;
+    bottom: 24px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+    opacity: 0.3;
+  }
+
+  .step {
+    display: flex;
+    gap: 1.2rem;
+    padding: 1rem 0;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-text strong {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .step-text span {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  footer span {
+    color: var(--accent);
+  }
+
+  .warn-box {
+    background: rgba(255,95,109,0.06);
+    border: 1px solid rgba(255,95,109,0.2);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+
+  .warn-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+
+  .warn-text {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: rgba(255,150,150,0.85);
+    line-height: 1.6;
+  }
+
+  .warn-text strong {
+    color: var(--accent3);
+    font-size: 0.72rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="header-inner">
+      <div class="logo-block">
+        <p class="eyebrow">// gesture reference v1.1</p>
+        <h1>Mouseless <span>AI</span></h1>
+        <p class="subtitle">mediapipe · phi3:mini · ollama · pyautogui</p>
+      </div>
+      <div class="status-badge">
+        <span class="dot"></span>
+        SYSTEM ACTIVE
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <p class="section-label">Quick Start</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-text">
+          <strong>Launch OBS Studio</strong>
+          <span>Click "Start Virtual Camera" — this feeds your hand into the script</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-text">
+          <strong>Ensure Ollama is running</strong>
+          <span>Run: <code style="color:var(--accent)">ollama run phi3:mini</code> in a terminal</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-text">
+          <strong>Run main.py</strong>
+          <span>The camera window opens — your hand is now in control</span>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-text">
+          <strong>Make a Fist to talk</strong>
+          <span>Voice commands are only active when the fist gesture is held</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Hand Gestures</p>
+    <div class="gesture-grid">
+
+      <div class="gesture-card">
+        <div class="gesture-icon">☝️</div>
+        <div class="gesture-info">
+          <p class="gesture-name">Index Finger Point</p>
+          <p class="gesture-desc">Move your index finger to control the mouse cursor in real-time across the full screen.</p>
+          <span class="gesture-tag tag-move">CURSOR MOVE</span>
+        </div>
+      </div>
+
+      <div class="gesture-card">
+        <div class="gesture-icon purple">🤏</div>
+        <div class="gesture-info">
+          <p class="gesture-name">Pinch — Thumb + Index</p>
+          <p class="gesture-desc">Bring thumb and index fingertip close together (&lt;40px) to fire a left click.</p>
+          <span class="gesture-tag tag-click">LEFT CLICK</span>
+        </div>
+      </div>
+
+      <div class="gesture-card">
+        <div class="gesture-icon purple">🤞</div>
+        <div class="gesture-info">
+          <p class="gesture-name">Pinch — Thumb + Middle</p>
+          <p class="gesture-desc">Bring thumb and middle fingertip close together to fire a right click / context menu.</p>
+          <span class="gesture-tag tag-click">RIGHT CLICK</span>
+        </div>
+      </div>
+
+      <div class="gesture-card">
+        <div class="gesture-icon">🖖</div>
+        <div class="gesture-info">
+          <p class="gesture-name">3 Fingers Up (Vertical)</p>
+          <p class="gesture-desc">Raise index, middle, and ring fingers. Move hand up/down to scroll the active window.</p>
+          <span class="gesture-tag tag-scroll">SCROLL</span>
+        </div>
+      </div>
+
+      <div class="gesture-card">
+        <div class="gesture-icon red">✊</div>
+        <div class="gesture-info">
+          <p class="gesture-name">Fist — All Fingers Folded</p>
+          <p class="gesture-desc">Curl all four fingers into a fist. Hold to activate the voice assistant microphone.</p>
+          <span class="gesture-tag tag-voice">VOICE TRIGGER</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Voice Commands</p>
+    <p style="font-family:'Space Mono',monospace;font-size:0.7rem;color:var(--muted);margin-bottom:1.5rem;">
+      Make a fist first, then speak clearly. The mic listens for 4 seconds.
+    </p>
+
+    <div class="warn-box">
+      <span class="warn-icon">⚠️</span>
+      <p class="warn-text">
+        <strong>CLOSE APP — Handle with care.</strong> Closing an app will first ask for voice confirmation.
+        Say <span style="color:var(--accent)">"YES"</span> within 5 seconds to confirm, or stay silent to cancel.
+        System processes (Explorer, OBS, Python) are always blacklisted and can never be terminated.
+      </p>
+    </div>
+
+    <div class="voice-grid">
+
+      <div class="voice-card">
+        <span class="voice-trigger">"take a screenshot"</span>
+        <p class="voice-result">📸 Screenshot</p>
+        <p class="voice-note">Saves a timestamped PNG in the project folder instantly.</p>
+      </div>
+
+      <div class="voice-card">
+        <span class="voice-trigger">"activate focus mode"</span>
+        <p class="voice-result">🔒 Focus Mode ON</p>
+        <p class="voice-note">Locks all hand gesture inputs. Useful during video calls. Voice still works.</p>
+      </div>
+
+      <div class="voice-card">
+        <span class="voice-trigger">"deactivate focus mode"</span>
+        <p class="voice-result">🔓 Focus Mode OFF</p>
+        <p class="voice-note">Restores full gesture control after a call or presentation.</p>
+      </div>
+
+      <div class="voice-card">
+        <span class="voice-trigger">"show guide"</span>
+        <p class="voice-result">📖 This Page</p>
+        <p class="voice-note">Opens this reference guide in your default browser at localhost:5000.</p>
+      </div>
+
+      <div class="voice-card">
+        <span class="voice-trigger">"close app" / "kill this"</span>
+        <p class="voice-result">❌ Close Foreground App</p>
+        <p class="voice-note">Terminates the currently focused window. Asks for YES confirmation first. 5s timeout = cancel.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>Mouseless AI — <span>Major Project, B.Tech CSE (AI/ML)</span> · UPES Dehradun</p>
+    <p>Built with MediaPipe · OpenCV · Phi-3 Mini · Ollama</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
